@@ -20,7 +20,7 @@ Trabajo por parejas de **Desarrollo Web en Entorno Cliente** (2.º DAW, Centro A
 
 ## Diseño y accesibilidad
 
-- Diseño propio adaptado a móvil, tableta y escritorio (probado a 390, 768 y 1280 px de ancho).
+- Diseño propio adaptado a móvil, tableta y escritorio (probado a 390, 768, 1024 y 1280 px de ancho).
 - En móvil, los movimientos salen primero y el botón «+ Nuevo gasto» de la cabecera lleva al formulario.
 - Botones de al menos 40–44 px de alto para pulsarlos con el dedo.
 - Foco visible del color de la web al navegar con el teclado (Tab).
