@@ -1,4 +1,8 @@
 <script setup>
+// Componente raíz. Guarda los gastos (estado) y los reparte a los hijos:
+//   App ──props──▶ CabeceraGastos, FiltroCategoria, FormularioGasto, ResumenCategorias y ListaGastos (que pinta cada ItemGasto)
+//   Los hijos avisan con eventos (emit): FormularioGasto → «anadir», ItemGasto → «borrar»,
+//   FiltroCategoria → «update:modelValue» (por eso se usa con v-model).
 import { computed, ref, watch } from 'vue'
 import CabeceraGastos from './components/CabeceraGastos.vue'
 import FormularioGasto from './components/FormularioGasto.vue'
@@ -22,6 +26,8 @@ function leerGastos() {
 // Estado reactivo: ref() envuelve el valor y Vue repinta lo que dependa de él.
 const gastos = ref(leerGastos())
 const categoriaActiva = ref('todas')
+// Último gasto borrado, para poder deshacer el borrado (null si no hay nada que deshacer)
+const ultimoBorrado = ref(null)
 
 // Cada vez que cambia el array (añadir o borrar) se guarda en localStorage.
 watch(
@@ -55,10 +61,17 @@ const nombreCategoriaActiva = computed(
 // Funciones que se ejecutan cuando un hijo emite un evento (hijo → padre).
 function anadirGasto(gasto) {
   gastos.value.push(gasto)
+  ultimoBorrado.value = null
 }
 
 function borrarGasto(id) {
+  ultimoBorrado.value = gastos.value.find((g) => g.id === id) ?? null
   gastos.value = gastos.value.filter((g) => g.id !== id)
+}
+
+function deshacerBorrado() {
+  if (ultimoBorrado.value) gastos.value.push(ultimoBorrado.value)
+  ultimoBorrado.value = null
 }
 </script>
 
@@ -67,14 +80,6 @@ function borrarGasto(id) {
     <CabeceraGastos :total="total" :numero-gastos="gastos.length" />
 
     <main class="tablero">
-      <section class="panel panel--formulario">
-        <FormularioGasto :categorias="CATEGORIAS" @anadir="anadirGasto" />
-      </section>
-
-      <section class="panel panel--resumen">
-        <ResumenCategorias :gastos="gastos" :categorias="CATEGORIAS" :total="total" />
-      </section>
-
       <section class="panel panel--lista" aria-labelledby="titulo-movimientos">
         <div class="panel__cabecera">
           <h2 id="titulo-movimientos" class="panel__titulo">Movimientos</h2>
@@ -87,6 +92,12 @@ function borrarGasto(id) {
         <!-- v-model en un componente propio: FiltroCategoria emite update:modelValue -->
         <FiltroCategoria v-model="categoriaActiva" :categorias="CATEGORIAS" />
 
+        <!-- Aviso con opción de deshacer tras borrar un gasto -->
+        <p v-if="ultimoBorrado" class="aviso" role="status">
+          Se ha borrado «{{ ultimoBorrado.concepto }}».
+          <button type="button" class="boton-texto" @click="deshacerBorrado">Deshacer</button>
+        </p>
+
         <ListaGastos
           v-if="gastosFiltrados.length > 0"
           :gastos="gastosFiltrados"
@@ -94,7 +105,7 @@ function borrarGasto(id) {
           @borrar="borrarGasto"
         />
 
-        <div v-else class="vacio" role="status">
+        <div v-if="gastosFiltrados.length === 0" class="vacio" role="status">
           <p class="vacio__titulo">
             {{ gastos.length === 0 ? 'Todavía no hay gastos.' : `No hay gastos en «${nombreCategoriaActiva}».` }}
           </p>
@@ -103,6 +114,14 @@ function borrarGasto(id) {
             Ver todos los gastos
           </button>
         </div>
+      </section>
+
+      <section class="panel panel--formulario">
+        <FormularioGasto :categorias="CATEGORIAS" @anadir="anadirGasto" />
+      </section>
+
+      <section class="panel panel--resumen">
+        <ResumenCategorias :gastos="gastos" :categorias="CATEGORIAS" :total="total" />
       </section>
     </main>
 

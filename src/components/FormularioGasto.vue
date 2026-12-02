@@ -50,7 +50,7 @@ function enviar() {
 </script>
 
 <template>
-  <form class="formulario" novalidate @submit.prevent="enviar" @input="mensaje = ''">
+  <form id="nuevo-gasto" class="formulario" tabindex="-1" novalidate @submit.prevent="enviar" @input="mensaje = ''">
     <h2 class="panel__titulo">Nuevo gasto</h2>
 
     <label class="campo">
