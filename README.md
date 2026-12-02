@@ -11,13 +11,20 @@ Trabajo por parejas de **Desarrollo Web en Entorno Cliente** (2.º DAW, Centro A
 ## Qué hace
 
 - Formulario para añadir un gasto (concepto, cantidad, fecha y categoría) con validación visible: concepto de al menos 3 letras, cantidad entre 0,01 € y 10.000 € con 2 decimales como mucho, categoría obligatoria y fecha no futura.
-- Lista de movimientos ordenada por fecha, con botón para borrar cada gasto.
+- Lista de movimientos ordenada por fecha, con botón para borrar cada gasto y opción de **deshacer** el último borrado.
 - Filtro por categoría (Comida, Transporte, Casa, Ocio, Estudios) con el número de gastos y el subtotal filtrado.
 - Total gastado en la cabecera, que se actualiza al añadir o borrar.
 - Resumen por categoría con barras de porcentaje.
 - Mensaje cuando no hay gastos en la categoría elegida, con un botón para volver a ver todos.
 - Los gastos se guardan en `localStorage` y siguen ahí al recargar.
-- Diseño propio, adaptado a móvil.
+
+## Diseño y accesibilidad
+
+- Diseño propio adaptado a móvil, tableta y escritorio (probado a 390, 768 y 1280 px de ancho).
+- En móvil, los movimientos salen primero y el botón «+ Nuevo gasto» de la cabecera lleva al formulario.
+- Botones de al menos 40–44 px de alto para pulsarlos con el dedo.
+- Foco visible del color de la web al navegar con el teclado (Tab).
+- Si el sistema pide «reducir movimiento», se desactivan las animaciones.
 
 ## Cómo arrancarla
 
@@ -63,7 +70,7 @@ src/
 | 4 | Estado visible | `ref` de gastos → total de la cabecera, subtotal y barras del resumen |
 | 5 | Lista con clave única | `v-for="gasto in gastos" :key="gasto.id"` |
 | 6 | Formulario controlado y validación | `FormularioGasto.vue` (`v-model` + errores calculados con `computed`) |
-| 7 | Contenido condicional | `v-if` / `v-else` del mensaje vacío y del mensaje de éxito |
+| 7 | Contenido condicional | `v-if` del mensaje «No hay gastos…», del aviso con «Deshacer» y del mensaje de éxito |
 | 8 | Persistencia | `localStorage` con `watch(gastos, ..., { deep: true })` |
 | 9 | Estilos propios | `src/estilos.css`, sin la plantilla de Vite |
 

@@ -38,6 +38,27 @@ select {
   color: inherit;
 }
 
+/* Foco visible y coherente en toda la web al navegar con teclado */
+:focus-visible {
+  outline: 3px solid var(--acento);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Respeta a quien pide menos animaciones en su sistema */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
 .app {
   max-width: 1200px;
   margin: 0 auto;
@@ -95,6 +116,21 @@ select {
   color: var(--acento);
 }
 
+/* Botón de acceso al formulario: en móvil el formulario queda debajo de la lista */
+.cabecera__accion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  background: var(--acento);
+  color: var(--tinta);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+}
+
 /* ---------- Tablero ---------- */
 .tablero {
   display: grid;
@@ -121,6 +157,10 @@ select {
 
   .panel--lista {
     grid-area: lista;
+  }
+
+  .cabecera__accion {
+    display: none;
   }
 }
 
@@ -178,6 +218,7 @@ select {
 .campo select {
   width: 100%;
   min-width: 0;
+  min-height: 44px;
   padding: 0.65rem 0.7rem;
   font-weight: 400;
   font-size: 0.95rem;
@@ -223,6 +264,15 @@ select {
 
 .boton:active {
   transform: translateY(1px);
+}
+
+.formulario {
+  /* Deja aire arriba al llegar con el enlace «+ Nuevo gasto» */
+  scroll-margin-top: 1rem;
+}
+
+.formulario:focus {
+  outline: none;
 }
 
 .formulario__ok {
@@ -290,6 +340,7 @@ select {
   --color: var(--tinta);
   display: inline-flex;
   align-items: center;
+  min-height: 40px;
   gap: 0.4rem;
   padding: 0.4rem 0.8rem;
   background: var(--fondo);
@@ -362,8 +413,9 @@ select {
 }
 
 .item__borrar {
-  width: 2rem;
-  height: 2rem;
+  /* 44 px: tamaño mínimo cómodo para pulsar con el dedo */
+  width: 2.75rem;
+  height: 2.75rem;
   border: none;
   background: transparent;
   color: var(--tinta-suave);
@@ -373,6 +425,19 @@ select {
 .item__borrar:hover {
   background: #fdeef0;
   color: var(--error);
+}
+
+/* ---------- Aviso tras borrar ---------- */
+.aviso {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  margin: 0 0 0.75rem;
+  padding: 0 0.75rem;
+  background: #fff7e6;
+  border-left: 4px solid var(--acento);
+  font-size: 0.9rem;
 }
 
 /* ---------- Vacío ---------- */
@@ -389,6 +454,7 @@ select {
 }
 
 .boton-texto {
+  min-height: 44px;
   border: none;
   background: none;
   color: var(--tinta);
