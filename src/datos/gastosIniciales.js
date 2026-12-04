@@ -5,6 +5,7 @@ export const CATEGORIAS = [
   { id: 'casa', nombre: 'Casa', color: '#ffb627' },
   { id: 'ocio', nombre: 'Ocio', color: '#ff5d5d' },
   { id: 'estudios', nombre: 'Estudios', color: '#9b6bff' },
+  { id: 'salud', nombre: 'Salud', color: '#e0609a' },
 ]
 
 // Gastos de ejemplo para la primera vez que se abre la app.
