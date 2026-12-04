@@ -1,6 +1,7 @@
 import { createApp } from 'vue'
 import './estilos.css'
 import App from './App.vue'
+import { router } from './router.js'
 
-// Punto de entrada: crea la app con App.vue y la monta en el <div id="app"> de index.html.
-createApp(App).mount('#app')
+// use(router) activa las rutas: sin esto <RouterView> y <RouterLink> no funcionan
+createApp(App).use(router).mount('#app')
