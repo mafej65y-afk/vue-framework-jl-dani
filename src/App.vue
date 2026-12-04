@@ -14,6 +14,7 @@ import { formatearEuros } from './datos/formato.js'
 
 const CLAVE = 'cuentas-claras.gastos'
 
+// Lee los gastos guardados. Si es la primera vez o el JSON está roto, usa los de ejemplo.
 function leerGastos() {
   try {
     const texto = localStorage.getItem(CLAVE)
@@ -43,6 +44,7 @@ watch(
 )
 
 // computed: valores derivados que se recalculan solos cuando cambia el estado.
+// [...gastos.value] hace una copia: sort() cambia el array y no queremos desordenar el estado.
 const gastosOrdenados = computed(() => [...gastos.value].sort((a, b) => b.fecha.localeCompare(a.fecha)))
 
 const gastosFiltrados = computed(() =>
@@ -50,7 +52,7 @@ const gastosFiltrados = computed(() =>
     ? gastosOrdenados.value
     : gastosOrdenados.value.filter((g) => g.categoria === categoriaActiva.value),
 )
-
+// reduce suma las cantidades de todos los gastos empezando desde 0.
 const total = computed(() => gastos.value.reduce((suma, g) => suma + g.cantidad, 0))
 const totalFiltrado = computed(() => gastosFiltrados.value.reduce((suma, g) => suma + g.cantidad, 0))
 

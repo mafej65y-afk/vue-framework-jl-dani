@@ -44,6 +44,7 @@ function enviar() {
   })
 
   mensaje.value = `Gasto «${formulario.concepto.trim()}» añadido.`
+  // Vacía el formulario sin sustituir el objeto, para no perder la reactividad de reactive().
   Object.assign(formulario, { concepto: '', cantidad: '', categoria: '', fecha: hoy() })
   intentado.value = false
 }

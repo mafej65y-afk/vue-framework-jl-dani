@@ -11,6 +11,7 @@ export function formatearFecha(textoFecha) {
   return fechaCorta.format(new Date(textoFecha + 'T12:00:00'))
 }
 
+// Fecha de hoy en formato AAAA-MM-DD, el mismo que usa el <input type="date">.
 export function hoy() {
   const d = new Date()
   const mes = String(d.getMonth() + 1).padStart(2, '0')

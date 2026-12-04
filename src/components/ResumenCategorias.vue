@@ -21,6 +21,7 @@ const filas = computed(() =>
 <template>
   <h2 class="panel__titulo">Resumen por categoría</h2>
   <ul class="resumen">
+   <!-- Cada barra usa el color de su categoría y su ancho es el porcentaje del total -->
     <li v-for="fila in filas" :key="fila.id" class="resumen__fila" :style="{ '--color': fila.color }">
       <span class="resumen__nombre">{{ fila.nombre }}</span>
       <span class="resumen__cifra">{{ formatearEuros(fila.suma) }}</span>
