@@ -15,4 +15,6 @@ export const gastosIniciales = [
   { id: 'g4', concepto: 'Cine con amigos', cantidad: 9.9, categoria: 'ocio', fecha: '2026-11-22' },
   { id: 'g5', concepto: 'Factura de la luz', cantidad: 54.3, categoria: 'casa', fecha: '2026-11-20' },
   { id: 'g6', concepto: 'Menú del día', cantidad: 12, categoria: 'comida', fecha: '2026-11-18' },
+  { id: 'g7', concepto: 'Material de clase', cantidad: 8.75, categoria: 'estudios', fecha: '2026-11-30' },
+  { id: 'g8', concepto: 'Gasolina', cantidad: 30, categoria: 'transporte', fecha: '2026-12-01' },
 ]
