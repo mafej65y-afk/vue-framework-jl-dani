@@ -327,7 +327,127 @@ select {
   text-align: right;
   min-width: 3.2rem;
 }
+/* ---------- Menú entre páginas ---------- */
+.menu {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 1.25rem;
+}
 
+.menu__enlace {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  background: var(--panel);
+  color: var(--tinta);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.85rem;
+  text-decoration: none;
+  border-bottom: 4px solid transparent;
+}
+
+.menu__enlace:hover {
+  border-bottom-color: var(--linea);
+}
+
+/* Vue Router añade esta clase al enlace de la página en la que estamos */
+.menu__enlace.router-link-exact-active {
+  background: var(--tinta);
+  color: #fff;
+  border-bottom-color: var(--acento);
+}
+
+/* ---------- Página de estadísticas ---------- */
+.estadisticas {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.5rem 0 2.5rem;
+}
+
+.datos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem;
+}
+
+.dato {
+  --color: var(--tinta);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1.2rem 1.3rem;
+  background: var(--panel);
+  border-top: 5px solid var(--color);
+  box-shadow: 0 1px 2px rgba(22, 33, 62, 0.08);
+}
+
+.dato__etiqueta {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--tinta-suave);
+}
+
+.dato__cifra {
+  font-family: var(--mono);
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.dato__cifra--texto {
+  font-family: var(--sans);
+  font-weight: 800;
+}
+
+.dato__detalle {
+  font-size: 0.88rem;
+  color: var(--tinta-suave);
+}
+
+.meses {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.meses__fila {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.35rem 1rem;
+}
+
+.meses__nombre {
+  font-weight: 700;
+}
+
+/* La primera letra del mes en mayúscula: «Noviembre de 2026» */
+.meses__nombre::first-letter {
+  text-transform: uppercase;
+}
+
+.meses__cifra {
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  color: var(--tinta-suave);
+}
+
+.meses__barra {
+  grid-column: 1 / -1;
+  height: 10px;
+  background: var(--fondo);
+}
+
+.meses__relleno {
+  display: block;
+  height: 100%;
+  background: var(--acento);
+}
 /* ---------- Filtro ---------- */
 .filtro {
   display: flex;
