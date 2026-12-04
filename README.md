@@ -17,6 +17,17 @@ Trabajo por parejas de **Desarrollo Web en Entorno Cliente** (2.º DAW, Centro A
 - Resumen por categoría con barras de porcentaje.
 - Mensaje cuando no hay gastos en la categoría elegida, con un botón para volver a ver todos.
 - Los gastos se guardan en `localStorage` y siguen ahí al recargar.
+- Segunda página, «Estadísticas»: total, media por gasto, gasto más alto, categoría con más gasto y gasto por mes con barras.
+
+## Páginas (Vue Router)
+
+| Dirección | Página |
+|-----------|--------|
+| / | Movimientos: lista, filtro, formulario y resumen (vistas/VistaGastos.vue) |
+| /estadisticas | Estadísticas calculadas con computed (vistas/VistaEstadisticas.vue) |
+| Cualquier otra | Vuelve a / |
+
+Las rutas están en src/router.js, y App.vue muestra el menú con <RouterLink> y la página actual con <RouterView>. Los gastos se comparten entre las dos páginas con src/composables/useGastos.js.
 
 ## Diseño y accesibilidad
 
@@ -45,8 +56,13 @@ Para generar la versión de producción: `npm run build`.
 
 ```
 src/
-├── App.vue                       # Estado (ref, computed, watch) y localStorage
-├── main.js                       # Punto de entrada
+├── App.vue                       # Cabecera, menú y <RouterView>
+├── main.js                       # Punto de entrada (activa el router)
+├── router.js                     # Rutas / y /estadisticas
+├── composables/useGastos.js      # Estado compartido (ref, computed, watch) y localStorage
+├── vistas/
+│   ├── VistaGastos.vue           # Página Movimientos
+│   └── VistaEstadisticas.vue     # Página Estadísticas
 ├── estilos.css                   # Estilos propios
 ├── datos/
 │   ├── gastosIniciales.js        # Categorías con color y gastos de ejemplo
@@ -67,11 +83,11 @@ src/
 | 1 | 4 o más componentes propios | `src/components/` (6 componentes `.vue`) |
 | 2 | Padre → hijo | `ListaGastos` pasa `gasto` y `categoria` a `ItemGasto` con `defineProps` |
 | 3 | Hijo → padre | `ItemGasto` emite `borrar`; `FormularioGasto` emite `anadir`; `FiltroCategoria` emite `update:modelValue` |
-| 4 | Estado visible | `ref` de gastos → total de la cabecera, subtotal y barras del resumen |
+| 4 | Estado visible | ref de gastos (en useGastos.js) → total de la cabecera, subtotal, barras y estadísticas |
 | 5 | Lista con clave única | `v-for="gasto in gastos" :key="gasto.id"` |
 | 6 | Formulario controlado y validación | `FormularioGasto.vue` (`v-model` + errores calculados con `computed`) |
 | 7 | Contenido condicional | `v-if` del mensaje «No hay gastos…», del aviso con «Deshacer» y del mensaje de éxito |
-| 8 | Persistencia | `localStorage` con `watch(gastos, ..., { deep: true })` |
+| 8 | Persistencia | localStorage con watch(gastos, ..., { deep: true }) en useGastos.js |
 | 9 | Estilos propios | `src/estilos.css`, sin la plantilla de Vite |
 
 ## En móvil
